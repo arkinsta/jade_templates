@@ -1,0 +1,53 @@
+name: Deploy demos
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Test and build each template
+        run: |
+          mkdir -p _site
+          for app in pulse relay muse harbor tally loom haven; do
+            pushd "$app"
+            flutter pub get
+            flutter analyze
+            flutter test
+            flutter build web --release --base-href "/jade_templates/$app/"
+            popd
+            cp -r "$app/build/web" "_site/$app"
+          done
+          cp tool/index.html _site/index.html
+          mkdir -p _site/screenshots
+          cp -r screenshots/* _site/screenshots/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
