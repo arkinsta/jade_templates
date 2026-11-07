@@ -34,10 +34,13 @@ jobs:
             flutter build web --release --base-href "/jade_templates/$app/"
             popd
             cp -r "$app/build/web" "_site/$app"
+            rm -rf "_site/$app/canvaskit" "_site/$app/.last_build_id"
           done
           cp tool/index.html _site/index.html
           mkdir -p _site/screenshots
           cp -r screenshots/* _site/screenshots/
+          chmod -R a-x+rX _site
+          du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -51,3 +54,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
