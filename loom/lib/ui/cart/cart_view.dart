@@ -73,6 +73,7 @@ class CartContents extends StatelessWidget {
           children: [
             Surface(
               variant: SurfaceVariant.secondary,
+              shadows: context.shadows.field,
               radius: RadiusToken.xl,
               padding: const EdgeInsets.all(12),
               child: Column(

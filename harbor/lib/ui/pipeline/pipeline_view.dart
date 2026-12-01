@@ -104,6 +104,7 @@ class _Column extends StatelessWidget {
         decoration: BoxDecoration(
           color: candidates.isNotEmpty ? colors.accent.soft : colors.surfaceSecondary,
           borderRadius: BorderRadius.circular(context.radii.r2xl),
+          boxShadow: candidates.isEmpty ? context.shadows.field : null,
         ),
         padding: const EdgeInsets.all(8),
         child: Column(

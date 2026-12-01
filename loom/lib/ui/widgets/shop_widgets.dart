@@ -98,7 +98,7 @@ class ProductCard extends StatelessWidget {
                         top: 10,
                         child: Chip(
                           size: SizeToken.sm,
-                          variant: ChipVariant.solid,
+                          variant: product.onSale ? ChipVariant.solid : ChipVariant.secondary,
                           color: product.onSale ? ColorRoleToken.danger : ColorRoleToken.default_,
                           label: Text(product.onSale ? 'Sale' : 'New'),
                         ),

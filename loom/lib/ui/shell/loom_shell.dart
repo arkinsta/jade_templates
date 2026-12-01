@@ -183,6 +183,7 @@ class _Footer extends StatelessWidget {
     final colors = context.colors;
     return Surface(
       variant: SurfaceVariant.secondary,
+      shadows: context.shadows.field,
       radius: RadiusToken.r3xl,
       padding: const EdgeInsets.all(32),
       child: Wrap(

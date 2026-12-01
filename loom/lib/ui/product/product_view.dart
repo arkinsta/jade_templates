@@ -201,6 +201,7 @@ class _ProductViewState extends State<ProductView> {
         ),
         Surface(
           variant: SurfaceVariant.secondary,
+          shadows: context.shadows.field,
           radius: RadiusToken.r2xl,
           padding: const EdgeInsets.all(14),
           child: Column(

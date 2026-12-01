@@ -227,6 +227,7 @@ class _Review extends StatelessWidget {
         ])
           Surface(
             variant: SurfaceVariant.secondary,
+            shadows: context.shadows.field,
             radius: RadiusToken.xl,
             padding: const EdgeInsets.all(14),
             child: Row(
@@ -256,6 +257,7 @@ class _Summary extends StatelessWidget {
     final store = ShopStore.instance;
     return Surface(
       variant: SurfaceVariant.secondary,
+      shadows: context.shadows.field,
       radius: RadiusToken.r2xl,
       padding: const EdgeInsets.all(18),
       child: Column(

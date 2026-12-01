@@ -35,6 +35,7 @@ class _UserBubble extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 480),
         child: Surface(
           color: context.colors.surfaceSecondary,
+          shadows: context.shadows.field,
           radius: RadiusToken.r2xl,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           child: SelectableText(message.plainText, style: context.text.sm),
@@ -63,6 +64,7 @@ class _AssistantMessage extends StatelessWidget {
       children: [
         Surface(
           color: colors.surfaceSecondary,
+          shadows: context.shadows.field,
           radius: RadiusToken.full,
           width: 28,
           height: 28,
@@ -149,6 +151,7 @@ class _ToolCallState extends State<_ToolCall> {
         constraints: const BoxConstraints(maxWidth: 420),
         child: Surface(
           color: colors.surfaceSecondary,
+          shadows: context.shadows.field,
           radius: RadiusToken.xl,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
