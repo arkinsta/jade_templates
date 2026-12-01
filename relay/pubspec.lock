@@ -228,10 +228,10 @@ packages:
     dependency: "direct main"
     description:
       name: jade_ui
-      sha256: "14482ac94a6ae4c2cce1e0f8a2c050462b4f9d881f1c6d73ce827bbd2b785cb2"
+      sha256: "5ce76bd5d1866e9100cc884c90ccd020cb29c41a6833e53cb83537a1592ce3e0"
       url: "https://pub.dev"
     source: hosted
-    version: "0.3.2"
+    version: "0.4.0"
   jni:
     dependency: transitive
     description:
