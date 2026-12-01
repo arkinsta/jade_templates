@@ -88,17 +88,14 @@ class StayCard extends StatelessWidget {
       children: [
         Stack(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(context.radii.r2xl),
-              child: Carousel(
-                itemCount: stay.photos.length,
-                aspectRatio: 1,
-                spacing: 0,
-                showArrows: !context.isTouch,
-                itemBuilder: (context, index) => GestureDetector(
-                  onTap: () => openStay(context, stay),
-                  child: Photo(id: stay.photos[index], radius: RadiusToken.none, width: 700),
-                ),
+            Carousel(
+              itemCount: stay.photos.length,
+              aspectRatio: 1,
+              spacing: 0,
+              showArrows: !context.isTouch,
+              itemBuilder: (context, index) => GestureDetector(
+                onTap: () => openStay(context, stay),
+                child: Photo(id: stay.photos[index], radius: RadiusToken.r2xl, width: 700),
               ),
             ),
             if (stay.superhost)

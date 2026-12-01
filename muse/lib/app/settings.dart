@@ -8,10 +8,10 @@ class Settings extends ChangeNotifier {
   static const accents = [
     Color(0xFF7C3AED),
     Color(0xFF4F46E5),
-    Color(0xFF0485F7),
-    Color(0xFF0E9F6E),
-    Color(0xFFDB2777),
-    Color(0xFFEA580C),
+    Color(0xFF0373D8),
+    Color(0xFF09835A),
+    Color(0xFFD72675),
+    Color(0xFFC84A08),
   ];
 
   ThemeMode _themeMode = ThemeMode.system;

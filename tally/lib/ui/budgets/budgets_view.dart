@@ -167,7 +167,9 @@ class _BudgetRow extends StatelessWidget {
           Expanded(child: Text(category.label)),
           JadeText(
             '${TallyData.money(spent, cents: false)} / ${TallyData.money(limit, cents: false)}',
-            style: context.text.sm.copyWith(color: over ? colors.danger.base : colors.muted),
+            style: context.text.sm.copyWith(
+              color: over ? colors.danger.softForeground : colors.muted,
+            ),
             tabularFigures: true,
           ),
         ],

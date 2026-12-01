@@ -6,12 +6,12 @@ class Settings extends ChangeNotifier {
   static final instance = Settings._();
 
   static const accents = [
-    Color(0xFF0E9F6E),
+    Color(0xFF09835A),
     Color(0xFF4F46E5),
-    Color(0xFF0485F7),
-    Color(0xFFDB2777),
-    Color(0xFFEA580C),
-    Color(0xFF18181B),
+    Color(0xFF0373D8),
+    Color(0xFFD72675),
+    Color(0xFFC84A08),
+    Color(0xFF64748B),
   ];
 
   ThemeMode _themeMode = ThemeMode.system;

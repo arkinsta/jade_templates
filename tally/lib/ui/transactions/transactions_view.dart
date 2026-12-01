@@ -53,7 +53,7 @@ class _TransactionsViewState extends State<TransactionsView> {
               runSpacing: 12,
               children: [
                 for (final (label, value, color) in [
-                  ('Money in', TallyData.money(inflow), colors.success.base),
+                  ('Money in', TallyData.money(inflow), colors.success.softForeground),
                   ('Money out', TallyData.money(outflow), colors.foreground),
                   ('Net', TallyData.money(inflow - outflow, signed: true), colors.foreground),
                 ])
@@ -170,7 +170,7 @@ class TransactionList extends StatelessWidget {
     final store = FinanceStore.instance;
     Widget amount(Txn txn) => JadeText(
       TallyData.money(txn.amount, signed: txn.amount > 0),
-      style: context.text.sm.copyWith(color: txn.amount > 0 ? colors.success.base : null),
+      style: context.text.sm.copyWith(color: txn.amount > 0 ? colors.success.softForeground : null),
       tabularFigures: true,
     );
 
@@ -193,7 +193,7 @@ class TransactionList extends StatelessWidget {
                   if (txn.pending)
                     JadeText(
                       'Pending',
-                      style: context.text.xs.copyWith(color: colors.warning.base),
+                      style: context.text.xs.copyWith(color: colors.warning.softForeground),
                     ),
                 ],
               ),
@@ -273,7 +273,7 @@ class TransactionList extends StatelessWidget {
                 child: JadeText(
                   TallyData.money(txn.amount, signed: true),
                   style: dialog.text.h4.copyWith(
-                    color: txn.amount > 0 ? colors.success.base : null,
+                    color: txn.amount > 0 ? colors.success.softForeground : null,
                   ),
                   tabularFigures: true,
                 ),

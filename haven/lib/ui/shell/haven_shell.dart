@@ -153,10 +153,14 @@ class _Brand extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 8,
       children: [
-        HugeIcon(icon: HugeIcons.strokeRoundedHome09, size: 24, color: colors.accent.base),
+        HugeIcon(
+          icon: HugeIcons.strokeRoundedHome09,
+          size: 24,
+          color: colors.accent.softForeground,
+        ),
         JadeText(
           'haven',
-          style: context.text.lg.copyWith(color: colors.accent.base),
+          style: context.text.lg.copyWith(color: colors.accent.softForeground),
           weight: FontWeight.w500,
         ),
       ],

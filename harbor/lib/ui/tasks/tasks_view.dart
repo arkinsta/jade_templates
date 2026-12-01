@@ -145,7 +145,7 @@ class _TasksViewState extends State<TasksView> {
                     JadeText(
                       title,
                       style: context.text.sm.copyWith(
-                        color: title == 'Overdue' ? colors.danger.base : colors.muted,
+                        color: title == 'Overdue' ? colors.danger.softForeground : colors.muted,
                       ),
                     ),
                     JadeText(
@@ -194,7 +194,7 @@ class _TasksViewState extends State<TasksView> {
                               HarborData.relative(task.due),
                               style: context.text.xs.copyWith(
                                 color: !task.done && task.due.isBefore(today)
-                                    ? colors.danger.base
+                                    ? colors.danger.softForeground
                                     : colors.muted,
                               ),
                             ),

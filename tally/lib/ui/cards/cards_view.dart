@@ -209,7 +209,7 @@ class _CardFace extends StatelessWidget {
                   padding: const EdgeInsets.all(18),
                   child: Builder(
                     builder: (context) {
-                      final foreground = colors.accent.foreground;
+                      final foreground = card.frozen ? colors.foreground : colors.accent.foreground;
                       TextStyle on(TextStyle style) => style.copyWith(color: foreground);
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,7 +222,7 @@ class _CardFace extends StatelessWidget {
                                     ? HugeIcons.strokeRoundedSnow
                                     : HugeIcons.strokeRoundedNfc,
                                 size: 20,
-                                color: colors.accent.foreground,
+                                color: foreground,
                               ),
                             ],
                           ),

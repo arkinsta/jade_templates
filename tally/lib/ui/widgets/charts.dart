@@ -183,7 +183,9 @@ class _Tooltip extends StatelessWidget {
                     JadeText(
                       '${change < 0 ? '−' : '+'}${(change.abs() * 100).toStringAsFixed(0)}%',
                       style: context.text.xs.copyWith(
-                        color: change < 0 ? colors.danger.base : colors.success.base,
+                        color: change < 0
+                            ? colors.danger.softForeground
+                            : colors.success.softForeground,
                       ),
                     ),
                   ],

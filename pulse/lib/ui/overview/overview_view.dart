@@ -249,8 +249,8 @@ class _OverviewViewState extends State<OverviewView> {
                                 PulseData.percent(product.trend, signed: true),
                                 style: context.text.xs.copyWith(
                                   color: product.trend < 0
-                                      ? colors.danger.base
-                                      : colors.success.base,
+                                      ? colors.danger.softForeground
+                                      : colors.success.softForeground,
                                 ),
                               ),
                             ],

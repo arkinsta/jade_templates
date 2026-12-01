@@ -172,7 +172,7 @@ class _ProductViewState extends State<ProductView> {
               if (_sizeMissing)
                 JadeText(
                   'Choose a size first',
-                  style: context.text.sm.copyWith(color: colors.danger.base),
+                  style: context.text.sm.copyWith(color: colors.danger.softForeground),
                 ),
             ],
           ),

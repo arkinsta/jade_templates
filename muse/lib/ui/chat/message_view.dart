@@ -350,8 +350,8 @@ class _TableCard extends StatelessWidget {
                   cell,
                   style: context.text.sm.copyWith(
                     color: cell.startsWith('+')
-                        ? colors.success.base
-                        : (cell.startsWith('−') ? colors.danger.base : null),
+                        ? colors.success.softForeground
+                        : (cell.startsWith('−') ? colors.danger.softForeground : null),
                   ),
                   tabularFigures: i > 0,
                 ),

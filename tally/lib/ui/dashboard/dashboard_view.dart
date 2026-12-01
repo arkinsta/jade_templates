@@ -235,7 +235,9 @@ class _AccountRow extends StatelessWidget {
             ),
             JadeText(
               '${up ? '+' : '−'}${TallyData.percent(account.change)}',
-              style: context.text.xs.copyWith(color: up ? colors.success.base : colors.danger.base),
+              style: context.text.xs.copyWith(
+                color: up ? colors.success.softForeground : colors.danger.softForeground,
+              ),
             ),
           ],
         ),
