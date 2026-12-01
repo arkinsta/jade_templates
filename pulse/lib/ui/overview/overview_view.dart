@@ -1,5 +1,5 @@
 import 'package:hugeicons/hugeicons.dart';
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide AreaChart, BarChart, ChartLegend, DonutChart;
 
 import 'package:pulse/app/orders_store.dart';
 import 'package:pulse/data/pulse_data.dart';

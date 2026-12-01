@@ -1,5 +1,5 @@
 import 'package:hugeicons/hugeicons.dart';
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide BarChart, ChartLegend, Sparkline;
 
 import 'package:harbor/app/crm_store.dart';
 import 'package:harbor/data/harbor_data.dart';

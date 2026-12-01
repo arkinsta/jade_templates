@@ -1,4 +1,4 @@
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide DonutChart;
 
 import 'package:tally/app/finance_store.dart';
 import 'package:tally/data/tally_data.dart';

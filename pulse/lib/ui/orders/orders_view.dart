@@ -314,10 +314,13 @@ class _OrdersViewState extends State<OrdersView> {
             isSelected: _selected.contains(order.number),
             onTap: () => showOrderDetails(context, order),
             cells: [
-              Checkbox(
-                isSelected: _selected.contains(order.number),
-                onChanged: (value) => setState(
-                  () => value ? _selected.add(order.number) : _selected.remove(order.number),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Checkbox(
+                  isSelected: _selected.contains(order.number),
+                  onChanged: (value) => setState(
+                    () => value ? _selected.add(order.number) : _selected.remove(order.number),
+                  ),
                 ),
               ),
               JadeText(order.number, style: context.text.sm),

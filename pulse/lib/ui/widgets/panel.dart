@@ -1,5 +1,5 @@
 import 'package:hugeicons/hugeicons.dart';
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide Sparkline;
 
 import 'package:pulse/data/pulse_data.dart';
 import 'package:pulse/models/pulse_models.dart';

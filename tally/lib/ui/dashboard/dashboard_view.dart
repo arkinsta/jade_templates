@@ -1,5 +1,5 @@
 import 'package:hugeicons/hugeicons.dart';
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide AreaChart, Sparkline;
 
 import 'package:tally/app/finance_store.dart';
 import 'package:tally/data/tally_data.dart';

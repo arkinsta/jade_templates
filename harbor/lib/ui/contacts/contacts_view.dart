@@ -130,11 +130,15 @@ class _ContactsViewState extends State<ContactsView> {
                         : _selected.add(contact.email),
                   ),
                   cells: [
-                    Checkbox(
-                      isSelected: _selected.contains(contact.email),
-                      onChanged: (value) => setState(
-                        () =>
-                            value ? _selected.add(contact.email) : _selected.remove(contact.email),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Checkbox(
+                        isSelected: _selected.contains(contact.email),
+                        onChanged: (value) => setState(
+                          () => value
+                              ? _selected.add(contact.email)
+                              : _selected.remove(contact.email),
+                        ),
                       ),
                     ),
                     Row(

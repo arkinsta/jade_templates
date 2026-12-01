@@ -1,6 +1,6 @@
 import 'package:hugeicons/hugeicons.dart';
 import 'package:intl/intl.dart';
-import 'package:jade_ui/jade_ui.dart';
+import 'package:jade_ui/jade_ui.dart' hide AreaChart, ChartLegend, DonutChart;
 
 import 'package:pulse/data/pulse_data.dart';
 import 'package:pulse/models/pulse_models.dart';
