@@ -103,7 +103,7 @@ class _ContactsViewState extends State<ContactsView> {
             cellPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             columns: [
               TableColumn(
-                width: 48,
+                width: 56,
                 title: Checkbox(
                   isSelected: allSelected,
                   isIndeterminate: _selected.isNotEmpty && !allSelected,
@@ -130,15 +130,11 @@ class _ContactsViewState extends State<ContactsView> {
                         : _selected.add(contact.email),
                   ),
                   cells: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Checkbox(
-                        isSelected: _selected.contains(contact.email),
-                        onChanged: (value) => setState(
-                          () => value
-                              ? _selected.add(contact.email)
-                              : _selected.remove(contact.email),
-                        ),
+                    Checkbox(
+                      isSelected: _selected.contains(contact.email),
+                      onChanged: (value) => setState(
+                        () =>
+                            value ? _selected.add(contact.email) : _selected.remove(contact.email),
                       ),
                     ),
                     Row(

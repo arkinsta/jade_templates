@@ -12,7 +12,7 @@ dependencies:
     sdk: flutter
   hugeicons: ^1.1.7
   intl: ^0.20.2
-  jade_ui: ^0.3.1
+  jade_ui: ^0.3.2
 
 dev_dependencies:
   flutter_test:

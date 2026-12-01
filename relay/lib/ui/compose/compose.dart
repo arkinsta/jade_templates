@@ -5,34 +5,25 @@ import 'package:relay/app/mail_store.dart';
 import 'package:relay/models/mail_models.dart';
 
 Future<void> showCompose(BuildContext context, {Mail? replyTo, Mail? forward}) {
-  final form = _ComposeForm(replyTo: replyTo, forward: forward);
-  final title = Text(replyTo != null ? 'Reply' : (forward != null ? 'Forward' : 'New message'));
-  if (context.breakpoint.isMobile) {
-    return showBottomSheet<void>(
-      context: context,
-      builder: (sheet) => BottomSheet(title: title, body: form),
-    );
-  }
-  return showDialog<void>(
-    context: context,
-    builder: (dialog) => Dialog(
-      title: title,
-      body: SizedBox(width: 560, child: form),
-    ),
-  );
+  final isSheet = context.breakpoint.isMobile;
+  final compose = _Compose(replyTo: replyTo, forward: forward, isSheet: isSheet);
+  return isSheet
+      ? showBottomSheet<void>(context: context, builder: (_) => compose)
+      : showDialog<void>(context: context, builder: (_) => compose);
 }
 
-class _ComposeForm extends StatefulWidget {
-  const _ComposeForm({this.replyTo, this.forward});
+class _Compose extends StatefulWidget {
+  const _Compose({this.replyTo, this.forward, required this.isSheet});
 
   final Mail? replyTo;
   final Mail? forward;
+  final bool isSheet;
 
   @override
-  State<_ComposeForm> createState() => _ComposeFormState();
+  State<_Compose> createState() => _ComposeState();
 }
 
-class _ComposeFormState extends State<_ComposeForm> {
+class _ComposeState extends State<_Compose> {
   final _formKey = GlobalKey<FormState>();
   late final _to = TextEditingController(text: widget.replyTo?.from.email ?? '');
   late final _subject = TextEditingController(
@@ -79,7 +70,38 @@ class _ComposeFormState extends State<_ComposeForm> {
 
   @override
   Widget build(BuildContext context) {
-    return FormScope(
+    final title = Text(
+      widget.replyTo != null ? 'Reply' : (widget.forward != null ? 'Forward' : 'New message'),
+    );
+    final actions = Row(
+      spacing: 8,
+      children: [
+        IconButton(
+          variant: ButtonVariant.ghost,
+          size: ButtonSize.sm,
+          semanticLabel: 'Attach a file',
+          onPressed: () =>
+              ToastManager.show(context, title: const Text('Attachments are disabled in the demo')),
+          icon: const HugeIcon(icon: HugeIcons.strokeRoundedAttachment01),
+        ),
+        const Spacer(),
+        Button.ghost(
+          fullWidth: false,
+          onPressed: () {
+            Navigator.pop(context);
+            ToastManager.show(context, title: const Text('Draft discarded'));
+          },
+          child: const Text('Discard'),
+        ),
+        Button.primary(
+          fullWidth: false,
+          onPressed: _send,
+          leading: const HugeIcon(icon: HugeIcons.strokeRoundedSent),
+          child: const Text('Send'),
+        ),
+      ],
+    );
+    final form = FormScope(
       formKey: _formKey,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -111,36 +133,11 @@ class _ComposeFormState extends State<_ComposeForm> {
             minLines: 6,
             maxLines: 12,
           ),
-          Row(
-            spacing: 8,
-            children: [
-              IconButton(
-                variant: ButtonVariant.ghost,
-                size: ButtonSize.sm,
-                semanticLabel: 'Attach a file',
-                onPressed: () => ToastManager.show(
-                  context,
-                  title: const Text('Attachments are disabled in the demo'),
-                ),
-                icon: const HugeIcon(icon: HugeIcons.strokeRoundedAttachment01),
-              ),
-              const Spacer(),
-              Button.ghost(
-                onPressed: () {
-                  Navigator.pop(context);
-                  ToastManager.show(context, title: const Text('Draft discarded'));
-                },
-                child: const Text('Discard'),
-              ),
-              Button.primary(
-                onPressed: _send,
-                leading: const HugeIcon(icon: HugeIcons.strokeRoundedSent),
-                child: const Text('Send'),
-              ),
-            ],
-          ),
+          if (widget.isSheet) actions,
         ],
       ),
     );
+    if (widget.isSheet) return BottomSheet(title: title, body: form);
+    return Dialog(title: title, body: form, footer: actions);
   }
 }
